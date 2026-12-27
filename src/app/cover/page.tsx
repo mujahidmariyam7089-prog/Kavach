@@ -38,7 +38,9 @@ export default function CoverPage() {
 
   const scoreBefore =
     baselineScoreBeforeBuy ?? computeProtection(inputs, 0, taskBonus).protectionScore;
-  const scoreAfter = computeProtection(inputs, pickedTier.coverAmount, taskBonus).protectionScore;
+  const scoreAfter = policyActive
+    ? metrics.protectionScore
+    : computeProtection(inputs, pickedTier.coverAmount, taskBonus).protectionScore;
 
   const handleConfirmAutopay = (e: React.FormEvent) => {
     e.preventDefault();

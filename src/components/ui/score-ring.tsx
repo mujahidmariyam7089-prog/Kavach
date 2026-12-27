@@ -114,7 +114,9 @@ export function ScoreRing({
           {displayScore}
         </span>
         {sublabel ? (
-          <span className="mt-1 text-xs font-medium text-[#52625A]">{sublabel}</span>
+          <span className="mt-1.5 text-[11px] font-medium leading-tight text-[#52625A] max-w-[92px]">
+            {sublabel}
+          </span>
         ) : (
           <span className="mt-1 text-xs text-[#52625A]">/ 100</span>
         )}

@@ -19,7 +19,13 @@ export default function FamilyViewPage() {
   const { inputs, policyActive, activeCoverAmount, activeMonthlyPremium, metrics } = useKavach();
 
   const copy = FAMILY_COPY[lang];
-  const displayName = inputs.name?.trim() || (lang === "hi" ? "आरव" : "Aarav");
+  const rawName = inputs.name?.trim();
+  const displayName =
+    lang === "hi"
+      ? !rawName || rawName.toLowerCase() === "aarav"
+        ? "आरव"
+        : rawName
+      : rawName || "Aarav";
 
   return (
     <div className="mx-auto max-w-[1040px] px-5 sm:px-8 py-10 sm:py-14">
@@ -115,13 +121,17 @@ export default function FamilyViewPage() {
             <div className="rounded-2xl bg-[#F4EFE6] border border-[#E4DCCD] p-5">
               <dt className="text-sm text-[#52625A]">{copy.coverLabel}</dt>
               <dd className="mt-2 font-serif text-3xl text-[#23302B] tabular-nums">
-                {policyActive ? formatIndianShort(activeCoverAmount) : "₹25 lakh*"}
+                {policyActive
+                  ? formatIndianShort(activeCoverAmount, lang)
+                  : lang === "hi"
+                  ? "₹25 लाख"
+                  : "₹25 lakh"}
               </dd>
             </div>
             <div className="rounded-2xl bg-[#F4EFE6] border border-[#E4DCCD] p-5">
               <dt className="text-sm text-[#52625A]">{copy.monthlyLabel}</dt>
               <dd className="mt-2 font-serif text-3xl text-[#23302B] tabular-nums">
-                {policyActive ? formatINRSymbol(activeMonthlyPremium) : "₹149*"}
+                {policyActive ? formatINRSymbol(activeMonthlyPremium) : "₹149"}
               </dd>
             </div>
             <div className="rounded-2xl bg-[#E8EFF4]/75 border border-[#C2D4E1] p-5">

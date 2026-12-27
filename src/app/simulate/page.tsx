@@ -566,17 +566,18 @@ export default function SimulatePage() {
                   ) : (
                     <>
                       Your current buffer already matches the illustrative target for this stage.
-                      You can still review starter plans or set milestone reminders below.
+                      You can review your milestone timeline in the Grow dashboard or share this
+                      calm summary with your parents.
                     </>
                   )}
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
-                    href="/cover"
+                    href={policyActive && metrics.gap === 0 ? "/grow" : "/cover"}
                     className={buttonVariants({ variant: "primary", size: "lg" })}
                   >
-                    Cover this gap
+                    {policyActive && metrics.gap === 0 ? "Open grow dashboard" : "Cover this gap"}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
